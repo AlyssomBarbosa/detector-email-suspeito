@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Detector de golpes</title>
+<style>
+ body{background:#eee;font-family:sans-serif;padding:20px}
+ textarea{width:99%;height:100px}
+ button{padding:9px;margin-top:8px}
+ #out{margin-top:15px;font-weight:700}
+</style>
+</head>
+<body>
+<h2>Verificação de e-mails 🔎</h2>
+<textarea id="t"></textarea><br>
+<button onclick="go()">checar</button>
+<div id="out"></div>
+
+<script>
+ // coisas suspeitas
+ let xx=["pix","senha","urgente","clique","premio","confirme","link","banco","ganhou","cartão"]
+
+ // função principal
+ const go=()=>{ 
+   let a=document.getElementById("t").value.toLowerCase()
+   let achou=0; // marcador burro
+
+   // loop bem simples
+   for(let i=0;i<xx.length;i++){
+     if(a.indexOf(xx[i])>-1){ achou=1; }
+   }
+
+   // só pra deixar feio:
+   let msg = achou ? "🚨 cuidado, parece golpe" : "✅ tranquilo (por enquanto)"  
+
+   // jogando no HTML
+   let out=document.querySelector("#out")
+   out.innerHTML=msg
+   out.style.color=achou?"red":"green"
+ }
+</script>
+</body>
+</html>
